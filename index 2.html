@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geopolitical Intelligence Dashboard</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Live OSINT / RSS / sentiment watch</p>
+      <h1>Geopolitical Intelligence Dashboard</h1>
+      <p class="sub">A Vercel-friendly static dashboard with live RSS polling, rotating tweet-style slideshow, regional threat cards, and methodology panels.</p>
+    </div>
+    <div class="hero-meta">
+      <span class="pill"><span class="dot"></span><span id="statusText">Initializing live feeds</span></span>
+      <span class="pill" id="lastSync">Waiting for sync</span>
+      <button class="button secondary" id="refreshButton">Refresh now</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="controls">
+      <button class="button active" data-region="all">All regions</button>
+      <button class="button" data-region="middle-east">Middle East</button>
+      <button class="button" data-region="us-west">US West</button>
+      <button class="button" data-region="taiwan">Taiwan</button>
+      <button class="button" data-region="africa">Africa</button>
+      <button class="button secondary" id="toggleCharts">Toggle charts</button>
+    </section>
+
+    <section class="charts" id="chartsBlock">
+      <article class="panel chart-panel">
+        <h2>Negative sentiment</h2>
+        <canvas id="sentimentChart"></canvas>
+      </article>
+      <article class="panel chart-panel">
+        <h2>Threat concentration</h2>
+        <canvas id="threatChart"></canvas>
+      </article>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Regional dashboard</h2>
+        <p>Click a card to view methodology and source logic.</p>
+      </div>
+      <div class="card-grid" id="regionCards"></div>
+    </section>
+
+    <section class="split">
+      <article class="panel slideshow-panel">
+        <div class="section-head compact">
+          <h2>RSS tweet slideshow</h2>
+          <p id="slideTimer">Next rotation pending</p>
+        </div>
+        <div id="slideStage" class="slide-stage"></div>
+      </article>
+
+      <article class="panel sources-panel">
+        <div class="section-head compact">
+          <h2>Feed sources</h2>
+          <p>Nitter RSS search endpoints and client-side parsing.</p>
+        </div>
+        <div id="sourceList" class="source-list"></div>
+      </article>
+    </section>
+
+    <section class="panel feed-panel">
+      <div class="section-head compact">
+        <h2>Live event feed</h2>
+        <p>Fresh items are rescored on every sync.</p>
+      </div>
+      <div id="eventFeed" class="feed-list"></div>
+    </section>
+  </main>
+
+  <dialog id="detailModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="modalTitle">Analysis</h3>
+        <button class="button secondary" id="closeModal">Close</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
